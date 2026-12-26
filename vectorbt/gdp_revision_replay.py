@@ -9,9 +9,9 @@ Demonstrates:
   `query_policy_version="2026-12-24.v1"`.
 
 Coverage note:
-- Today 1/25 series (`us.bea.nipa.real_gdp_qoq_saar`) carries verified strict
-  `source_known` historical BEA vintage archives; 25/25 series are available
-  under `time_mode="platform_known"`.
+- Today 3/25 series (`us.bea.nipa.real_gdp_qoq_saar`, `us.bls.nfp.total_nonfarm_sa`,
+  and `us.bls.unemployment.rate_sa`) carry verified strict `source_known` historical
+  vintage archives; 25/25 series are available under `time_mode="platform_known"`.
 
 Install:
     pip install "klamingo>=0.3.1" httpx pandas vectorbt
