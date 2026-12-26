@@ -13,8 +13,9 @@ Demonstrates:
   `query_policy_version="2026-12-24.v1"`.
 
 Coverage note:
-- Today 3/25 series (`us.bea.nipa.real_gdp_qoq_saar` from `2002-03-31`, plus
-  `us.bls.nfp.total_nonfarm_sa` and `us.bls.unemployment.rate_sa` from `2024-01-31`)
+- Today 4/25 series (`us.bea.nipa.real_gdp_qoq_saar` from `2002-03-31`,
+  `us.bls.nfp.total_nonfarm_sa` and `us.bls.unemployment.rate_sa` from `2024-01-31`,
+  and `us.bls.cpi_u.all_items_sa` across 2025-2026 official HTML + XLSX archives)
   carry verified strict `source_known` historical vintage archives; 25/25 series are
   available under `time_mode="platform_known"`.
 
