@@ -151,7 +151,7 @@ def run_demo() -> None:
     signals = build_point_in_time_signals(frames)
     for row in signals:
         print(
-            f"{row['label']:14s} | stage={str(row['vintage_stage']):7s} | "
+            f"{row['label']:14s} | stage={row['vintage_stage']!s:7s} | "
             f"gdp={row['value_numeric']:.1f}% | value_changed={row['value_changed']} | "
             f"surprise={row['revision_surprise_pp']} | snapshot={row['snapshot_id']}"
         )

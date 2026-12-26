@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Request
+
 from klamingo import verify_klamingo_signature
 
 TARGET_ITEMS = frozenset({"1.01", "2.02", "5.02"})
