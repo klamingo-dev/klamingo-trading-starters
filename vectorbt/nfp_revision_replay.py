@@ -20,7 +20,7 @@ Coverage note:
   available under `time_mode="platform_known"`.
 
 Install:
-    pip install "klamingo>=0.3.1" httpx pandas vectorbt
+    pip install "klamingo>=0.3.2" httpx pandas vectorbt
 """
 
 from __future__ import annotations
@@ -30,6 +30,8 @@ from dataclasses import dataclass
 from typing import Any
 
 import httpx
+
+from klamingo import KlamingoClient
 
 BASE_URL = "https://api.klamingo.dev"
 NFP_SERIES_ID = "us.bls.nfp.total_nonfarm_sa"
@@ -83,29 +85,24 @@ def fetch_strict_observations(
 
 
 def fetch_pinned_nfp_revisions(
-    client: httpx.Client,
+    sdk_client: KlamingoClient,
     *,
     observation_end: str,
     as_of: str,
     snapshot_id: int | None = None,
     correction_version: int | None = None,
 ) -> dict[str, Any]:
-    """Inspect the full append-only revision chain for a single payrolls month."""
-    params: dict[str, Any] = {
-        "series_id": NFP_SERIES_ID,
-        "observation_end": observation_end,
-        "time_mode": "source_known",
-        "as_of": as_of,
-        "query_policy_version": QUERY_POLICY_VERSION,
-    }
-    if snapshot_id is not None:
-        params["snapshot_id"] = snapshot_id
-    if correction_version is not None:
-        params["correction_version"] = correction_version
-
-    resp = client.get("/v1/revisions", params=params)
-    resp.raise_for_status()
-    return resp.json()
+    """Inspect the append-only revision chain via `KlamingoClient.get_revisions` (SDK >=0.3.2)."""
+    return sdk_client.get_revisions(
+        NFP_SERIES_ID,
+        observation_end=observation_end,
+        time_mode="source_known",
+        as_of=as_of,
+        allow_conservative_bounds=False,
+        snapshot_id=snapshot_id,
+        correction_version=correction_version,
+        query_policy_version=QUERY_POLICY_VERSION,
+    )
 
 
 def build_labor_regime_signals(frames: list[LaborReplayFrame]) -> list[dict[str, Any]]:
@@ -156,7 +153,10 @@ def run_demo() -> None:
     }
 
     frames: list[LaborReplayFrame] = []
-    with httpx.Client(base_url=BASE_URL, headers=headers, timeout=15.0) as client:
+    with (
+        httpx.Client(base_url=BASE_URL, headers=headers, timeout=15.0) as client,
+        KlamingoClient(api_key=api_key, base_url=BASE_URL, timeout=15.0) as sdk_client,
+    ):
         for label, cutoff in NFP_CUTOFFS:
             nfp_payload = fetch_strict_observations(client, series_id=NFP_SERIES_ID, as_of=cutoff)
             snap_id = nfp_payload.get("snapshot_id")
@@ -206,7 +206,7 @@ def run_demo() -> None:
             )
 
         revisions = fetch_pinned_nfp_revisions(
-            client,
+            sdk_client,
             observation_end=OCT_2026_PERIOD,
             as_of="2026-12-10T00:00:00Z",
         )

@@ -9,7 +9,7 @@ Powered by the **Klamingo API** (`https://api.klamingo.dev`) and hosted Streamab
 - **Live Portal & Instant Free Sandbox Key:** https://api.klamingo.dev/#sandbox (`9` instant calls/month; `100` calls/month after free Email-OTP verification at https://api.klamingo.dev/portal; discovery & validation errors consume `0` calls)
 - **Full LLM Implementation Manual:** https://api.klamingo.dev/llms-full.txt
 - **Interactive Docs & OpenAPI 3.1:** https://api.klamingo.dev/docs · https://api.klamingo.dev/openapi.json
-- **Official SDKs:** `pip install "klamingo>=0.3.1"` · `npm install @klamingo/sdk@^0.3.1` ([klamingo-dev/klamingo-sdk](https://github.com/klamingo-dev/klamingo-sdk))
+- **Official SDKs:** `pip install "klamingo>=0.3.2"` · `npm install @klamingo/sdk@^0.3.2` ([klamingo-dev/klamingo-sdk](https://github.com/klamingo-dev/klamingo-sdk))
 - **MCP Configs & Bridge:** [klamingo-dev/klamingo-mcp](https://github.com/klamingo-dev/klamingo-mcp)
 
 ## Honest Coverage & Replay Contract (`query_policy_version="2026-12-24.v1"`)
@@ -43,7 +43,7 @@ Powered by the **Klamingo API** (`https://api.klamingo.dev`) and hosted Streamab
 ## Installation
 
 ```bash
-pip install "klamingo>=0.3.1" httpx
+pip install "klamingo>=0.3.2" httpx
 # Optional framework extras depending on which starter you run:
 # pip install pandas vectorbt fastapi uvicorn langgraph langchain-mcp-adapters openai-agents claude-agent-sdk
 ```
