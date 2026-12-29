@@ -1,16 +1,34 @@
 # Klamingo Trading Starters
 
-Runnable, point-in-time U.S. macro, Treasury/Fed liquidity, CFTC COT positioning, and SEC Form 8-K trading starters for **VectorBT**, **NautilusTrader**, **QuantConnect**, **LangGraph**, **OpenAI Agents SDK**, and **Claude Agent SDK**.
+Runnable, point-in-time U.S. macro, Treasury/Fed liquidity, CFTC COT positioning, and SEC Form 8-K trading starters and Jupyter notebooks for **VectorBT**, **NautilusTrader**, **QuantConnect**, **LangGraph**, **OpenAI Agents SDK**, and **Claude Agent SDK**.
 
 Powered by the **Klamingo API** (`https://api.klamingo.dev`) and hosted Streamable HTTP MCP server (`https://api.klamingo.dev/mcp`, Official MCP Registry ID `dev.klamingo/klamingo`).
 
 ## Quick Links
 
-- **Live Portal & Instant Free Sandbox Key:** https://api.klamingo.dev/#sandbox (`9` instant calls/month; `100` calls/month after free Email-OTP verification at https://api.klamingo.dev/portal; discovery & validation errors consume `0` calls)
+- **Live Portal & Instant Free Sandbox Key:** https://api.klamingo.dev/#sandbox (Free Frozen Sandbox `sandbox-2026-12-v1`: `9` instant calls/month with no card, `100` calls/month after free Email-OTP verification + optional one-time **72-hour / 100-call Live Data Trial** at https://api.klamingo.dev/portal; discovery, `422` validation errors, and `403 LIVE_DATA_REQUIRES_UPGRADE` prompts consume `0` calls)
 - **Full LLM Implementation Manual:** https://api.klamingo.dev/llms-full.txt
 - **Interactive Docs & OpenAPI 3.1:** https://api.klamingo.dev/docs · https://api.klamingo.dev/openapi.json
-- **Official SDKs:** `pip install "klamingo>=0.3.2"` · `npm install @klamingo/sdk@^0.3.2` ([klamingo-dev/klamingo-sdk](https://github.com/klamingo-dev/klamingo-sdk))
+- **Official SDKs:** `pip install "klamingo>=0.3.3"` · `npm install @klamingo/sdk@^0.3.3` ([klamingo-dev/klamingo-sdk](https://github.com/klamingo-dev/klamingo-sdk))
 - **MCP Configs & Bridge:** [klamingo-dev/klamingo-mcp](https://github.com/klamingo-dev/klamingo-mcp)
+
+## 3-Line Quickstart (Zero Credit Card)
+
+```bash
+pip install "klamingo>=0.3.3" pandas
+curl -sS -X POST https://api.klamingo.dev/v1/keys/sandbox -H "Content-Type: application/json" -d '{"email":"you@domain.com","org_name":"Research"}'
+export KLAMINGO_API_KEY="klm_sbx_..."
+```
+
+> **Frozen Sandbox (`sandbox-2026-12-v1`) vs Live Data:** Free Sandbox keys replay the pinned, reproducible **`sandbox-2026-12-v1`** edition (`snapshot_id=878`, `correction_version=4`, cutoff `2026-12-28T23:30:00Z`, `query_policy_version="2026-12-24.v1"`). All 3 starter notebooks below run end-to-end in **8 total calls** — fitting inside a single unverified 9-call Instant Sandbox key. When you need continuously updated releases after the cutoff, verify your email in the [Developer Portal](https://api.klamingo.dev/portal) for a one-time **72-hour / 100-call Live Data Trial**, or upgrade to **Builder (`$19/mo` personal/internal research)**, **Commercial Single-Domain (`$39/mo`)**, or **Pro (`$79/mo` commercial + webhooks)** at https://api.klamingo.dev/#pricing.
+
+## Runnable Starter Notebooks (`notebooks/`, Frozen Sandbox `sandbox-2026-12-v1`)
+
+| Notebook | Topic | Series Used | API Calls | Free Sandbox Runnable |
+| :--- | :--- | :--- | :---: | :---: |
+| [`notebooks/01_q3_2026_gdp_three_stage_replay.ipynb`](notebooks/01_q3_2026_gdp_three_stage_replay.ipynb) | Q3 2026 BEA Real GDP 3-stage revision replay (`3.4% → 4.3% → 4.3%`, `value_changed=false`) vs naive look-ahead | `us.bea.nipa.real_gdp_qoq_saar` | `2` | Yes (`sandbox-2026-12-v1`) |
+| [`notebooks/02_oct_2026_nfp_revision_leak_backtest.ipynb`](notebooks/02_oct_2026_nfp_revision_leak_backtest.ipynb) | Oct 2026 BLS Nonfarm Payrolls revision leak (`+165k → +144k`) & `+150k` regime-threshold flip | `us.bls.nfp.total_nonfarm_sa` | `2` | Yes (`sandbox-2026-12-v1`) |
+| [`notebooks/03_nov_2026_cpi_provenance_and_net_liquidity.ipynb`](notebooks/03_nov_2026_cpi_provenance_and_net_liquidity.ipynb) | Independent `klamingo.cpi-row.v1` SHA-256 verification on Nov 2026 CPI + Dec 28 H.4.1 U.S. Net Liquidity replay (`5,876,304M → 5,884,688M`) | `us.bls.cpi_u.all_items_sa`, `us.fed.h41.total_assets`, `us.treasury.dts.tga_closing_balance`, `us.fed.nyfed.on_rrp_balance` | `4` | Yes (`sandbox-2026-12-v1`) |
 
 ## Honest Coverage & Replay Contract (`query_policy_version="2026-12-24.v1"`)
 
@@ -26,7 +44,7 @@ Powered by the **Klamingo API** (`https://api.klamingo.dev`) and hosted Streamab
 - **SEC Form 8-K Polling Cadence:** Klamingo polls SEC EDGAR every **2 minutes** during active weekday hours (`06:00`–`22:00` ET). Source-to-publication and publication-to-availability intervals are tracked separately; this feed is built for research, event-driven alerting, and systematic workflows—not sub-minute or HFT execution.
 - **Net Liquidity Accounting Proxy:** `Fed H.4.1 Total Assets - Treasury TGA - NY Fed ON RRP` in `USD_MILLIONS` (defaults to `alignment_mode="knowledge_date"` and `allow_conservative_bounds=True`).
 
-## Starter Catalog
+## Script Starter Catalog
 
 | Directory / File | Framework / Pattern | What It Demonstrates |
 | :--- | :--- | :--- |
@@ -43,9 +61,9 @@ Powered by the **Klamingo API** (`https://api.klamingo.dev`) and hosted Streamab
 ## Installation
 
 ```bash
-pip install "klamingo>=0.3.2" httpx
+pip install -r requirements.txt
 # Optional framework extras depending on which starter you run:
-# pip install pandas vectorbt fastapi uvicorn langgraph langchain-mcp-adapters openai-agents claude-agent-sdk
+# pip install vectorbt fastapi uvicorn langgraph langchain-mcp-adapters openai-agents claude-agent-sdk
 ```
 
 Set your API key before running any starter:
